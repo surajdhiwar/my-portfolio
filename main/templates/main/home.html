@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-gray-900 font-sans">
+
+  <!-- Navbar -->
+  <header class="bg-white shadow-md fixed top-0 left-0 w-full z-50">
+    <div class="max-w-6xl mx-auto flex justify-between items-center p-4">
+      <h1 class="text-xl font-bold text-blue-600">MyPortfolio</h1>
+      <nav>
+        <ul class="flex space-x-6">
+          <li><a href="/" class="hover:text-blue-500">Home</a></li>
+          <li><a href="/about/" class="hover:text-blue-500">About</a></li>
+          <li><a href="/contact/" class="hover:text-blue-500">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-r from-blue-500 to-indigo-600 text-white min-h-screen flex items-center justify-center text-center px-6">
+    <div>
+      <h2 class="text-4xl md:text-6xl font-bold mb-4">Hi, I'm Suraj 👋</h2>
+      <p class="text-lg md:text-xl mb-6">Full Stack Developer (MERN & MEAN) | Python| Django | React | Next.js | Node.js | Actively Looking for Opportunities.</p>
+      <a href="/contact/" class="bg-white text-blue-600 px-6 py-3 rounded-lg font-semibold shadow hover:bg-gray-100">Hire Me</a>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section class="max-w-6xl mx-auto py-16 px-6">
+    <h2 class="text-3xl font-bold text-center mb-10">🚀 My Projects</h2>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {% for project in projects %}
+      <div class="bg-white rounded-xl shadow hover:shadow-lg transition p-5">
+        {% if project.image %}
+          <img src="{{ project.image.url }}" alt="{{ project.title }}" class="rounded-lg mb-4">
+        {% endif %}
+        <h3 class="text-xl font-semibold mb-2">{{ project.title }}</h3>
+        <p class="text-gray-600 mb-3">{{ project.description|truncatewords:20 }}</p>
+        {% if project.link %}
+          <a href="{{ project.link }}" target="_blank" class="text-blue-600 hover:underline">View Project →</a>
+        {% endif %}
+      </div>
+      {% empty %}
+        <p class="col-span-3 text-center text-gray-500">No projects added yet.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white py-6 mt-10">
+    <div class="max-w-6xl mx-auto text-center">
+      <p>© 2025 Suraj Dhiwar. All rights reserved.</p>
+      <p class="text-sm text-gray-400">Built with Django & TailwindCSS</p>
+    </div>
+  </footer>
+
+</body>
+</html>
